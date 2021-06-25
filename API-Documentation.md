@@ -3,7 +3,7 @@ Clients
 Warpers
 Deliveries
 
-# Endpoints
+# Client Endpoints
 
 ## GET /client
 
@@ -79,6 +79,15 @@ Returns a client
         }
     ]
 }
+```
+User doesn't exist
+```
+Status: 404
+Body:
+{
+    "detail": "The user: user8 doesn't exist",
+    "type": "/probs/resource-doesnt-exists"
+} 
 ```
 
 ## GET /client/{username}/addresses
