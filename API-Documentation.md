@@ -3,11 +3,11 @@ Clients
 Warpers
 Deliveries
 
-# Client Endpoints
+# Store Endpoints
 
-## GET /client
+## GET /stores/deliveries
 
-Returns all clients
+Gets the deliveries from authenticated store
 
 ### Response example
 
@@ -15,34 +15,26 @@ Returns all clients
 ```
 [
     {
-        "username": "user1",
-        "firstname": "user",
-        "lastname": "one",
-        "phonenumber": "965240932",
-        "email": "user1@gmail.com",
-        "password": "asdada",
-        "addresses": [
-			{
-				"clientUsername": "user1",
-				"postalCode": "7350-023",
-				"address": "addresst11est"
-			}
-		]
+        "deliveryId": "fbacbf5451e243d2bfeac153429c9aaf",
+        "storeId": "915cb26c245949589deb4dc6d5d86c71",
+        "state": "LOOKING_FOR_WARPER",
+        "clientPhone": "918231821",
+        "purchaseDate": 1628533406197,
+        "deliverLatitude": 38.74008721436314,
+        "deliverLongitude": -9.115295982914596,
+        "deliverAddress": "rua das hortigas",
+        "type": "SMALL"
     },
     {
-        "username": "user2",
-        "firstname": "user",
-        "lastname": "two",
-        "phonenumber": "968238732",
-        "email": "user2@gmail.com",
-        "password": "pw123",
-        "addresses": [
-			{
-				"clientUsername": "user2",
-				"postalCode": "2470-031",
-				"address": "address2test"
-			}
-		]
+        "deliveryId": "af4073d672dd45e9ad1719552bbce203",
+        "storeId": "915cb26c245949589deb4dc6d5d86c71",
+        "state": "LOOKING_FOR_WARPER",
+        "clientPhone": "918231821",
+        "purchaseDate": 1628533435370,
+        "deliverLatitude": 38.74008721436314,
+        "deliverLongitude": -9.115295982914596,
+        "deliverAddress": "rua das hortigas",
+        "type": "SMALL"
     }
 ]
 ```
@@ -50,45 +42,48 @@ Returns all clients
 
 
 
-## GET /client/{username}
+## POST /stores/requestDelivery
 
-Returns a client
+Requests a delivery
 
 ### Parameters
 
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
+| Name          | Type         |In         | Description                                        |
+|---------------|--------------|-----------|----------------------------------------------------|
+| userphone     | string       |body       |The phone number of the client                      |
+| deliverySize  | string       |body       |The size of the delivery (SMALL,MEDIUM,LARGE)       |
+| location      | location     |body       |The coordinates of the delivery location            |
+| address       | string       |body       |The address of the delivery location                |
 
-### Response example
 
+### Request body example
 
 ```
 {
-	"username": "user1",
-	"firstname": "user",
-	"lastname": "one",
-	"phonenumber": "965240932",
-	"email": "user1@gmail.com",
-	"password": "asdada",
-    "addresses": [
-        {
-            "clientUsername": "user1",
-            "postalCode": "7350-023",
-            "address": "addresst11est"
-        }
-    ]
+    "userPhone" : "918231821",
+    "deliverySize" : "SMALL",
+    "address" : "rua das hortigas",
+    "deliveryLocation" : {
+        "latitude" : 38.74008721436314, 
+        "longitude" :  -9.115295982914596
+    }
 }
 ```
-User doesn't exist
+### Response example
+
+Status : 201 Created
 ```
-Status: 404
-Body:
 {
-    "detail": "The user: user8 doesn't exist",
-    "type": "/probs/resource-doesnt-exists"
-} 
+    "deliveryId": "4c54616f4a3643428b902ef901725eae"
+}
 ```
+```
+Status: 400
+{
+    "errorMessage": "The distance from delivery and the store are too large"
+}
+```
+The delivery location and the store location are too far away
 
 ## GET /client/{username}/addresses
 
