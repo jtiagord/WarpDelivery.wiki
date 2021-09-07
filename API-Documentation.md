@@ -1,5 +1,6 @@
 # Index
-[StoreEnpoints](#store-endpoints)
+[Warper Endpoints](#store-endpoints)
+[Warper Endpoints](#warper-endpoints)
 
 # Store Endpoints
 
