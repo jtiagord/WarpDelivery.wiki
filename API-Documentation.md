@@ -113,7 +113,7 @@ There was no active warper assigned to the given delivery
 
 # Warper Endpoints
 
-This are the warper endpoints, you need to be authenticated as a warper to use the endpoints below.
+This are the warper endpoints, you need to be authenticated as a warper to use the endpoints below.  
 To be authenticated as a warper you need to have request a JWT Token through the [/warpers/login](example.com) endpoint and use it on the autorization header as "Bearer {token}"
 
 ## GET /warpers/
