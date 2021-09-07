@@ -1,5 +1,5 @@
 # Index
-Store Endpoints [link](#store-endpoints)
+[StoreEnpoints](#store-endpoints)
 
 # Store Endpoints
 
@@ -108,529 +108,235 @@ Status : 400 BAD REQUEST
 There was no active warper assigned to the given delivery
 
 
+# Warper Endpoints
 
+This are the warper endpoints, you need to be authenticated as a warper to use the endpoints below.
+To be authenticated as a warper you need to have request a JWT Token through the [/warpers/login](example.com) endpoint and use it on the autorization header as "Bearer {token}"
 
-## DELETE /client/{username}/addresses/{id}
+## GET /warpers/
 
-Deletes a client's address
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
-| id		    | integer     	|path       |
-
+Gets the authenticated warper information
 ### Response example
 
-Deleted
-```
-200 OK
-```
-
-Resource doesn't exist
-```
-404 NOT FOUND
-```
-
-## GET /client/{username}/deliveries
-
-Returns all client deliveries
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
-
-### Response example
-
-
-```
-[
-    {
-        "deliveryId": 1,
-        "clientUsername": "user1",
-        "warperUsername": "warper1",
-        "state": "Entregue",
-        "purchaseDate": "2021-06-06T02:13:23.784+00:00",
-        "deliveryDate": 2021-06-06T02:50:23.784+00:00,
-        "rating": 1,
-        "price": 0.02,
-        "reward": 0.05,
-        "type": "medio",
-        "transitions": [
-            {
-                "transitionDate": "2021-06-06T02:27:53.111+00:00",
-                "previousState": "Entregue",
-                "nextState": "Em processamento"
-            },
-            {
-                "transitionDate": "2021-06-06T02:28:01.814+00:00",
-                "previousState": "Em processamento",
-                "nextState": "Entregue"
-            }
-        ]
-    },
-	...
-]
-```
-
-## GET /client/{username}/deliveries/{deliveryid}
-
-Returns all client deliveries
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username	    | string	    |path       |
-| deliveryid    | integer       |path       |
-
-### Response example
-
-
-```
-[
-    {
-        "deliveryId": 1,
-        "clientUsername": "user1",
-        "warperUsername": "warper1",
-        "state": "Entregue",
-        "purchaseDate": "2021-06-06T02:13:23.784+00:00",
-        "deliveryDate": 2021-06-06T02:50:23.784+00:00,
-        "rating": 1,
-        "price": 0.02,
-        "reward": 0.05,
-        "type": "medio",
-        "transitions": [
-            {
-                "transitionDate": "2021-06-06T02:27:53.111+00:00",
-                "previousState": "Entregue",
-                "nextState": "Em processamento"
-            },
-            {
-                "transitionDate": "2021-06-06T02:28:01.814+00:00",
-                "previousState": "Em processamento",
-                "nextState": "Entregue"
-            }
-        ]
-    },
-    ...
-]	
-```
-
-## GET /client/{username}/deliveries/{deliveryid}/transitions
-
-Returns all state transitions in a delivery
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username	    | string	    |path       |
-| deliveryid    | integer       |path       |
-
-### Response example
-
-
-```
-{	
-	{
-		"transitionDate": "2021-06-06T02:27:53.111+00:00",
-		"previousState": "Entregue",
-		"nextState": "Em processamento"
-	},
-	{
-		"transitionDate": "2021-06-06T02:28:01.814+00:00",
-		"previousState": "Em processamento",
-		"nextState": "Entregue"
-	}	
-}	
-```
-
-## POST /client/{username}/deliveries/{deliveryid}
-
-Gives a rating and reward to a delivery
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username   	| string      	|path       |
-| deliveryid    | integer       |path       |
-
-### Response example
-
-OK
-```
-"200 CREATED"
-```
-
-## POST /client
-
-Adds a new client 
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |body       |
-| firstname   	| string        |body      	|
-| lastname  	| string        |body      	|
-| phoneNumber  	| string        |body    	|
-| password 		| string        |body       |
-| email 		| string        |body      	|
-
-
-### Response example
-
-Resource created
-```
-Status: 200 OK
-```
-
-Wrong / missing parameters
-```
-Status: 400 Bad Request //TODO:
-```
-
-## POST /client/{username}/addresses
-
-Adds a new address to a client
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| postalCode    | string        |body       |
-| address    	| string        |body      	|
-
-
-### Response example
-
-Resource created
-```
-Status: 200 OK
-```
-
-Wrong / missing parameters
-```
-Status: 400 Bad Request //TODO:
-```
-
-# WARPER
-## GET /warper
-
-Returns all warpers
-
-### Response example
-
-
-```
-[
-    {
-        "username": "user1",
-        "firstname": "user",
-        "lastname": "one",
-        "phonenumber": "928404972",
-        "email": "user1@gmail.com",
-        "password": "pw",
-        "state": "active",
-        "vehicles": [
-            {
-                "username": "user1",
-                "vehicleType": "ligeiro passageiros",
-                "vehicleRegistration": "25-AJ-18"
-            }
-        ]
-    },
-    ...
-]
-```
-
-# GET /warper/{username}
-
-Returns a warper
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
-
-### Response example
-
-
+Status : 200 OK
 ```
 {
-	"username": "user1",
-	"firstname": "user",
-	"lastname": "one",
-	"phonenumber": "928404972",
-	"email": "user1@gmail.com",
-	"password": "pw",
-	"state": "active",
-	"vehicles": [
-		{
-			"username": "user1",
-			"vehicleType": "ligeiro passageiros",
-			"vehicleRegistration": "25-AJ-18"
-		}
-	]
-}
-```
-
-# GET /warper/{username}/vehicles
-
-Returns a warper's vehicles
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
-
-### Response example
-
-
-```
-[
-    {
-        "username": "user1",
-        "vehicleType": "lig. passageiros",
-        "vehicleRegistration": "23-AJ-18"
-    }
-    ...
-]
-```
-
-# GET /warper/{username}/vehicles/{vehicleRegistation}
-
-
-//TODO
-
-
-# DELETE /warper/{username}
-
-Removes a warper
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
-
-### Response example
-
-OK
-```
-Status: 200 OK
-```
-
-## POST /warper
-
-Adds a new warper
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |body       |
-| firstname   	| string        |body      	|
-| lastname  	| string        |body      	|
-| phoneNumber  	| string        |body    	|
-| password 		| string        |body       |
-| email 		| string        |body      	|
-
-
-### Response example
-
-Resource created
-```
-Status: 200 OK
-```
-
-Wrong / missing parameters
-```
-Status: 400 Bad Request //TODO:
-```
-
-## POST /client/{username}/vehicles
-
-Adds a new address to a client
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username	    | string        |path      	|
-| type    		| string        |body      	|
-| registration  | string        |body      	|
-
-## POST /client/{username}/vehicles/{registration}
-
-Deletes a vehicle
-
-### Parameters
-
-| Name                 | Type          |In          |
-|----------------------|---------------|------------|
-| username	           | string        |path      	|
-| registration  	   | string        |path     	|
-
-### Response example
-
-Resource deleted
-```
-Status: 200 OK
-```
-
-
-Resource not found
-```
-Status: 404 NOT FOUND
-```
-
-# DELIVERIES
-
-# GET /deliveries
-
-Returns all deliveries
-
-### Response example
-
-
-```
-[
-    {
-        "deliveryId": 1,
-        "clientUsername": "user1",
-        "warperUsername": "warper1",
-        "state": "Entregue",
-        "purchaseDate": "2021-06-06T02:13:23.784+00:00",
-        "deliveryDate": 2021-06-06T02:50:23.784+00:00,
-        "rating": 1,
-        "price": 0.02,
-        "reward": 0.05,
-        "type": "medio",
-        "transitions": [
-            {
-                "transitionDate": "2021-06-06T02:27:53.111+00:00",
-                "previousState": "Entregue",
-                "nextState": "Em processamento"
-            },
-            {
-                "transitionDate": "2021-06-06T02:28:01.814+00:00",
-                "previousState": "Em processamento",
-                "nextState": "Entregue"
-            }
-        ]
-    },
-    ...
-]
-```
-
-# GET /deliveries/{deliveryid}
-
-Returns a delivery
-
-### Parameters
-
-| Name                 | Type          |In          |
-|----------------------|---------------|------------|
-| deliveryid           | string        |path      	|
-
-### Response example
-
-
-```
-{
-    "deliveryId": 1,
-    "clientUsername": "user1",
-    "warperUsername": "warper1",
-    "state": "Entregue",
-    "purchaseDate": "2021-06-06T02:13:23.784+00:00",
-    "deliveryDate": 2021-06-06T02:50:23.784+00:00,
-    "rating": 1,
-    "price": 0.02,
-    "reward": 0.05,
-    "type": "medio",
-    "transitions": [
+    "username": "warper1",
+    "firstname": "Fernando",
+    "lastname": "ultimo",
+    "phonenumber": "913636580",
+    "email": "warper1@hotmail.com",
+    "vehicles": [
         {
-            "transitionDate": "2021-06-06T02:27:53.111+00:00",
-            "previousState": "Entregue",
-            "nextState": "Em processamento"
+            "type": "medium",
+            "registration": "12341"
         },
         {
-            "transitionDate": "2021-06-06T02:28:01.814+00:00",
-            "previousState": "Em processamento",
-            "nextState": "Entregue"
+            "type": "large",
+            "registration": "aaaaa"
         }
     ]
 }
 ```
 
-# POST /deliveries/{deliveryid}/state
+## GET /warpers/deliveries
+Gets the authenticated warper list of deliveries
 
-Updates delivery state
 
-### Parameters
-
-| Name                 | Type          |In          |
-|----------------------|---------------|------------|
-| deliveryid           | string        |path      	|
-| newState             | string        |body      	|
+| Name          | Type         |In         | Description                                        |
+|---------------|--------------|-----------|----------------------------------------------------|
+| limit         | integer      |query      |The max number of elements to be requested(max: 100)|
+| offset        | integer      |query      |The offset                                          |
 
 ### Response example
 
-OK
+Status : 200 OK
+```
+[
+    {
+        "deliveryId": "00d9bdc3cfc3410da0fbc867af2cedaa",
+        "warper": {
+            "firstname": "Fernando",
+            "lastname": "ultimo",
+            "phonenumber": "913636580",
+            "email": "warper1@hotmail.com"
+        },
+        "store": {
+            "name": "continente",
+            "postalcode": "rua do continente",
+            "address": "rua do continente"
+        },
+        "state": "DELIVERING",
+        "purchaseDate": 1629469249167,
+        "deliverDate": null,
+        "deliverAddress": "rua das hortigas",
+        "clientPhone": "918231821",
+        "type": "SMALL"
+    },
+    {
+        "deliveryId": "722e266ffbc1425fa40d859ff16cbcb6",
+        "warper": {
+            "firstname": "Fernando",
+            "lastname": "ultimo",
+            "phonenumber": "913636580",
+            "email": "warper1@hotmail.com"
+        },
+        "store": {
+            "name": "continente",
+            "postalcode": "rua do continente",
+            "address": "rua do continente"
+        },
+        "state": "DELIVERED",
+        "purchaseDate": 1630621992396,
+        "deliverDate": null,
+        "deliverAddress": "rua das hortigas",
+        "clientPhone": "918231821",
+        "type": "SMALL"
+    }
+]
+```
+
+
+## GET /warpers/vehicles
+
+Gets the vehicles from the authenticated warper
+
+### Response example
+
 
 ```
+[
+    {
+        "username": "warper1",
+        "type": "small",
+        "registration": "AB-12-13"
+    },
+    {
+        "username": "warper1",
+        "type": "medium",
+        "registration": "AB-12-14"
+    }
+]
+
+```
+
+## PUT /warpers/
+
+Changes the non null information about the authenticated warper
+
+| Name          | Type         |In         | Description                                        |
+|---------------|--------------|-----------|--------------------------------------------------- |
+| firstname     | string       |body       |The first name to be changed(optional)              |
+| lastname      | string       |body       |The last name to be changed(optional)               |
+| phonenumber   | string       |body       |The phonenumber to be changed(optional)             |
+| email         | string       |body       |The email to be changed(optional)                   |
+| password      | string       |body       |The password to be changed(optional)                |
+
+
+### Response example
+
 200 OK
+
+## PUT /warpers/vehicles
+
+Adds a vehicle to the authenticated warper
+
+| Name          | Type         |In         | Description                                                                  |
+|---------------|--------------|-----------|------------------------------------------------------------------------------|
+| type          | string       |body       |The vehicle type (SMALL, MEDIUM, LARGE)                                       |
+| registration  | string       |body       |The vehicle registration or description(if registration not aplicable)        |
+
+
+### Response example
+
+200 OK
+
+400 BAD REQUEST 
+If  invalid vehicle type
+
+## DELETE /warpers/vehicles/{registration}
+
+Deletes the vehicle with the given registration
+
+| Name          | Type         |In         | Description                                                                  |
+|---------------|--------------|-----------|------------------------------------------------------------------------------|
+| registration  | string       |path       |The Registration of the vehicle                                               |
+
+
+## POST /warpers/setActive
+
+Tells the WarpDelivery System the Warper is active to receive deliveries
+
+| Name              | Type         |In         | Description                                                               |
+|-------------------|--------------|-----------|---------------------------------------------------------------------------|
+| vehicle           | string       |body       |The vehicle registration which the warper will use                         |
+| location          | location     |location   |The initial location of the warper                                         |
+| notificationToken | string       |body       |The Notification Token from Firebase Cloud Messaging(optional)             |
+
+
+### Request body example
+
 ```
-
-Delivery not found
-```
-404 NOT FOUND
-```
-
-# Store
-
-# POST /addDelivery //TEMPORARY
-
-Adds a new delivery
-
-### Types
-
-```
-Location{
-    latitude: double
-    longiture: double
+{
+    "vehicle" : "ab-bb-cc",
+    "location" : {
+        "latitude" : 32.705544771249215, 
+        "longitude" :  -9.158995514842802
+    },
+    "notificationToken" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 }
-```
-
-### Parameters
-
-| Name                 | Type          |In          |
-|----------------------|---------------|------------|
-| storeId              | integer       |body     	|
-| storeLocation        | Location      |body      	|
-| deliverySize         | string        |body      	|
-| deliveryLocation     | Location      |body      	|
 
 ```
-``
 
-### Response example
+### Response Example
 
-OK
+Status : 200 OK
+
+## POST /warpers/confirmDelivery
+Tells the WarpDelivery System the delivery has been delivered 
+
+### Response Example
+
+Status : 200 OK
+
+Status : 400 BAD REQUEST
+If the warper is currently delivering any delivery
+
+## POST /warpers/location
+
+Updates the location of the active warper
+
+| Name              | Type         |In         | Description                                   |
+|-------------------|--------------|-----------|------------------------------------------     |
+| latitude          | double       |body       |The latitude of the warper                     |
+| longitude         | double       |body       |The longitude of the warper                     |
+
+
+### Request body example
 
 ```
-200 OK
+{
+  "latitude" : 32.705544771249215, 
+  "longitude" :  -9.158995514842802
+}
+
 ```
 
-Bad parameters
-```
-400 BAD REQUEST //TODO:
-```
+### Response Example
+
+Status : 200 OK
+
+## POST /warpers/revokeDelivery
+Tells the WarpDelivery System to revoke the delivery
+### Response Example
+
+Status : 200 OK
+
+Status : 400 BAD REQUEST
+If the warper if the delivery has already been handed to the warper by the store
+
+## PUT /warpers/SetInactive
+Tells the WarpDelivery System to set the warper as inactive
+### Response Example
+
+Status : 200 OK
