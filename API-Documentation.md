@@ -5,6 +5,9 @@ Deliveries
 
 # Store Endpoints
 
+This are the store endpoints, you need to be authenticated as a store to use the endpoints below.
+To be authenticated as a store you need to have "key={apikey}" on the autorization header
+
 ## GET /stores/deliveries
 
 Gets the deliveries from authenticated store
@@ -28,7 +31,7 @@ Gets the deliveries from authenticated store
     {
         "deliveryId": "af4073d672dd45e9ad1719552bbce203",
         "storeId": "915cb26c245949589deb4dc6d5d86c71",
-        "state": "LOOKING_FOR_WARPER",
+        "state": "Delivered",
         "clientPhone": "918231821",
         "purchaseDate": 1628533435370,
         "deliverLatitude": 38.74008721436314,
@@ -71,65 +74,43 @@ Requests a delivery
 ```
 ### Response example
 
-Status : 201 Created
+Status : 201 CREATED
 ```
 {
     "deliveryId": "4c54616f4a3643428b902ef901725eae"
 }
 ```
 ```
-Status: 400
+Status: 400 BAD REQUEST
 {
     "errorMessage": "The distance from delivery and the store are too large"
 }
 ```
 The delivery location and the store location are too far away
 
-## GET /client/{username}/addresses
-
-Returns a client's adresses
-
-### Parameters
-
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
-
-### Response example
-
-
-```
-[
-    {
-        "clientUsername": "user1",
-        "postalCode": "73703",
-        "address": "addresst11est"
-    ,}
-    ...
-]
-```
-
-## GET /client/{username}/addresses/{id}
-
-Returns a client's address
+## POST /stores/{deliveryId}/handleDelivery
+Tells the WarpDelivery system the delivery has been handled and given to a warper
 
 ### Parameters
 
-| Name          | Type          |In         |
-|---------------|---------------|-----------|
-| username      | string        |path       |
-| id		    | integer     	|path       |
+| Name          | Type         |In         | Description                                        |
+|---------------|--------------|-----------|----------------------------------------------------|
+| deliveryId    | string       |path       |The Id of the handled delivery                      |
+
 
 ### Response example
 
+Status : 200 OK
+The delivery has been handled correctly
 
-```
-{
-    "clientUsername": "user1",
-    "postalCode": "7370-031",
-    "address": "address test"
-}
-```
+Status : 404 NOT FOUND
+The Store has no delivery with the given Id
+
+Status : 400 BAD REQUEST
+There was no active warper assigned to the given delivery
+
+
+
 
 ## DELETE /client/{username}/addresses/{id}
 
