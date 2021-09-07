@@ -1,7 +1,5 @@
 # Index
-Clients
-Warpers
-Deliveries
+Store Endpoints [link](#store-endpoints)
 
 # Store Endpoints
 
