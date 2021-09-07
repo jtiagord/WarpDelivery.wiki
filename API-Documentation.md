@@ -1,12 +1,12 @@
 # Index
-[Warper Endpoints](#store-endpoints)
+[Store Endpoints](#store-endpoints)
 
 
 [Warper Endpoints](#warper-endpoints)
 
 # Store Endpoints
 
-This are the store endpoints, you need to be authenticated as a store to use the endpoints below.
+This are the store endpoints, you need to be authenticated as a store to use the endpoints below.  
 To be authenticated as a store you need to have "key={apikey}" on the autorization header
 
 ## GET /stores/deliveries
