@@ -81,13 +81,55 @@ Status : 201 CREATED
     "deliveryId": "4c54616f4a3643428b902ef901725eae"
 }
 ```
-```
+
 Status: 400 BAD REQUEST
+```
 {
     "errorMessage": "The distance from delivery and the store are too large"
 }
+
+## POST /stores/
+
+Adds a new store, this is an admin resource and requires an admin token to be provided
+
+### Parameters
+
+| Name          | Type         |In         | Description                                        |
+|---------------|--------------|-----------|----------------------------------------------------|
+| name          | string       |body       |The store name                                      |
+| postalcode    | string       |body       |The postal code                                     |
+| address       | string       |body       |The store address                                   |
+| location      | location     |body       |The store location                                  |
+
+
+### Request body example
+
 ```
-The delivery location and the store location are too far away
+{
+    "name" : "Continente",
+    "postalcode" : "2725-042",
+    "address" : "Example street",
+    "location" : {
+        "latitude" : 38.74008721436314, 
+        "longitude" :  -9.115295982914596
+    }
+}
+```
+### Response example
+
+Status : 201 CREATED
+```
+{
+    "apiKey": "adcb54fa64144aec95f1fd00d1f18ff2",
+    "storeId": "f4a844d841d341749cdf035220829bf4"
+}
+```
+
+Status: 400 BAD REQUEST
+```Bad or missing parameters```
+
+Status: 401 BAD REQUEST
+```Invalid or missing admin token```
 
 ## POST /stores/{deliveryId}/handleDelivery
 Tells the WarpDelivery system the delivery has been handled and given to a warper
@@ -360,24 +402,16 @@ Status: 200 OK
 ```
 [
     {
-        "deliveryId": "00d9bdc3cfc3410da0fbc867af2cedaa",
-        "warper": {
-            "firstname": "Fernando",
-            "lastname": "ultimo",
-            "phonenumber": "913636580",
-            "email": "warper1@hotmail.com"
-        },
-        "store": {
-            "name": "continente",
-            "postalcode": "rua do continente",
-            "address": "rua do continente"
-        },
-        "state": "DELIVERING",
-        "purchaseDate": 1629469249167,
-        "deliverDate": null,
+        "deliveryId": "a7bcdc793363415e8331f5ae35e05869",
+        "storeId": "dce32cd4653042b0870672f5680af1ac",
+        "state": "DELIVERED",
+        "clientPhone": "968488765",
+        "purchaseDate": 1629931911020,
+        "deliverDate": 1629932031020,
+        "deliverLatitude": 37.550886150928335,
+        "deliverLongitude": -122.04632826266494,
         "deliverAddress": "rua das hortigas",
-        "clientPhone": "918231821",
-        "type": "SMALL"
+        "type": "MEDIUM"
     },
     ...
 ]
@@ -398,26 +432,19 @@ Returns the info for a single delivery
 Status: 200 OK
 ```
 {
-	"deliveryId": "00d9bdc3cfc3410da0fbc867af2cedaa",
-	"warper": {
-		"firstname": "Fernando",
-		"lastname": "ultimo",
-		"phonenumber": "913636580",
-		"email": "warper1@hotmail.com"
-	},
-	"store": {
-		"name": "continente",
-		"postalcode": "rua do continente",
-		"address": "rua do continente"
-	},
-	"state": "DELIVERING",
-	"purchaseDate": 1629469249167,
-	"deliverDate": null,
+	"deliveryId": "a7bcdc793363415e8331f5ae35e05869",
+	"storeId": "dce32cd4653042b0870672f5680af1ac",
+	"state": "DELIVERED",
+	"clientPhone": "968488765",
+	"purchaseDate": 1629931911020,
+	"deliverDate": 1629932031020,
+	"deliverLatitude": 37.550886150928335,
+	"deliverLongitude": -122.04632826266494,
 	"deliverAddress": "rua das hortigas",
-	"clientPhone": "918231821",
-	"type": "SMALL"
-} 
-```
+	"type": "MEDIUM"
+},
 
 Status: 404 Not Found
-There is no delivery with the given id
+{
+    "errorMessage": "The delivery: 123 doesn't exist"
+}
