@@ -6,7 +6,7 @@
 
 # Store Endpoints
 
-This are the store endpoints, you need to be authenticated as a store to use the endpoints below.  
+These are the store endpoints, you need to be authenticated as a store to use the endpoints below.  
 To be authenticated as a store you need to have "key={apikey}" on the autorization header
 
 ## GET /stores/deliveries
@@ -273,7 +273,7 @@ Tells the WarpDelivery System the Warper is active to receive deliveries
 | Name              | Type         |In         | Description                                                               |
 |-------------------|--------------|-----------|---------------------------------------------------------------------------|
 | vehicle           | string       |body       |The vehicle registration which the warper will use                         |
-| location          | location     |location   |The initial location of the warper                                         |
+| location          | location     |body       |The initial location of the warper                                         |
 | notificationToken | string       |body       |The Notification Token from Firebase Cloud Messaging(optional)             |
 
 
@@ -312,7 +312,7 @@ Updates the location of the active warper
 | Name              | Type         |In         | Description                                   |
 |-------------------|--------------|-----------|------------------------------------------     |
 | latitude          | double       |body       |The latitude of the warper                     |
-| longitude         | double       |body       |The longitude of the warper                     |
+| longitude         | double       |body       |The longitude of the warper                    |
 
 
 ### Request body example
@@ -343,3 +343,81 @@ Tells the WarpDelivery System to set the warper as inactive
 ### Response Example
 
 Status : 200 OK
+
+#Delivery Endpoints
+These are endpoints related to deliveries
+
+## GET /deliveries
+Returns all the deliveries, can only be used by admins and requires an admin token
+
+| Name              | Type         |In         | Description                                   |
+|-------------------|--------------|-----------|------------------------------------------     |
+| limit             |integer       |query      |The number of deliveries to retrieve (10 by default)|
+| offset            |integer       |query      |Number of deliveries to skip (default is 0 by default)|
+
+### Response Example
+Status: 200 OK
+```
+[
+    {
+        "deliveryId": "00d9bdc3cfc3410da0fbc867af2cedaa",
+        "warper": {
+            "firstname": "Fernando",
+            "lastname": "ultimo",
+            "phonenumber": "913636580",
+            "email": "warper1@hotmail.com"
+        },
+        "store": {
+            "name": "continente",
+            "postalcode": "rua do continente",
+            "address": "rua do continente"
+        },
+        "state": "DELIVERING",
+        "purchaseDate": 1629469249167,
+        "deliverDate": null,
+        "deliverAddress": "rua das hortigas",
+        "clientPhone": "918231821",
+        "type": "SMALL"
+    },
+    ...
+]
+```
+
+Status: 401 Unauthorized
+Invalid or missing authorization token
+
+## GET /deliveries/{deliveryId}
+Returns the info for a single delivery
+
+| Name              | Type         |In         | Description                                   |
+|-------------------|--------------|-----------|------------------------------------------     |
+| deliveryId        |string        |path       |The delivery id                                |
+
+### Response Example
+
+Status: 200 OK
+```
+{
+	"deliveryId": "00d9bdc3cfc3410da0fbc867af2cedaa",
+	"warper": {
+		"firstname": "Fernando",
+		"lastname": "ultimo",
+		"phonenumber": "913636580",
+		"email": "warper1@hotmail.com"
+	},
+	"store": {
+		"name": "continente",
+		"postalcode": "rua do continente",
+		"address": "rua do continente"
+	},
+	"state": "DELIVERING",
+	"purchaseDate": 1629469249167,
+	"deliverDate": null,
+	"deliverAddress": "rua das hortigas",
+	"clientPhone": "918231821",
+	"type": "SMALL"
+} 
+```
+
+Status: 404 Not Found
+There is no delivery with the given id
