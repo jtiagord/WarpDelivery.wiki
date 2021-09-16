@@ -87,6 +87,7 @@ Status: 400 BAD REQUEST
 {
     "errorMessage": "The distance from delivery and the store are too large"
 }
+```
 
 ## POST /stores/
 
