@@ -127,10 +127,12 @@ Status : 201 CREATED
 ```
 
 Status: 400 BAD REQUEST
-```Bad or missing parameters```
+
+Bad or missing parameters
 
 Status: 401 BAD REQUEST
-```Invalid or missing admin token```
+
+Invalid or missing admin token
 
 ## POST /stores/{deliveryId}/handleDelivery
 Tells the WarpDelivery system the delivery has been handled and given to a warper
@@ -140,7 +142,6 @@ Tells the WarpDelivery system the delivery has been handled and given to a warpe
 | Name          | Type         |In         | Description                                        |
 |---------------|--------------|-----------|----------------------------------------------------|
 | deliveryId    | string       |path       |The Id of the handled delivery                      |
-
 
 ### Response example
 
@@ -153,6 +154,25 @@ The Store has no delivery with the given Id
 Status : 400 BAD REQUEST
 There was no active warper assigned to the given delivery
 
+## POST /stores/{deliveryId}/cancelDelivery
+Tells the WarpDelivery system the delivery has been canceled by the warper
+
+### Parameters
+
+| Name          | Type         |In         | Description                                        |
+|---------------|--------------|-----------|----------------------------------------------------|
+| deliveryId    | string       |path       |The Id of the handled delivery                      |
+
+### Response example
+
+Status : 200 OK
+The delivery has been handled correctly
+
+Status : 404 NOT FOUND
+The Store has no delivery with the given Id
+
+Status : 400 BAD REQUEST
+There delivery was already picked up and can't be cancelled
 
 # Warper Endpoints
 
